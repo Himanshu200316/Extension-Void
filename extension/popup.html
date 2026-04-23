@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Message Void</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- ═══ SPLASH SCREEN — VOID pixel animation ═══ -->
+  <div id="splash-screen">
+    <canvas id="splash-particles"></canvas>
+    <div class="void-title" id="void-title">VOID</div>
+    <div class="void-subtitle">THE MESSAGE ABYSS</div>
+  </div>
+
+  <!-- ═══ MAIN APP (hidden until splash ends) ═══ -->
+  <div id="app-container">
+
+    <!-- Ambient background -->
+    <div class="ambient-bg">
+      <div class="orb orb--purple"></div>
+      <div class="orb orb--red"></div>
+    </div>
+    <div class="noise-overlay"></div>
+
+    <!-- ─── HEADER ─── -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-brand">
+          <span class="header-icon">◆</span>
+          <h1 class="header-title">THE VOID</h1>
+        </div>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-label">OFFLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── TABS ─── -->
+    <div class="tab-bar">
+      <button class="tab-btn tab-send active" id="tab-send" data-tab="send">
+        ▸ Send
+      </button>
+      <button class="tab-btn tab-receive" id="tab-receive" data-tab="receive">
+        ▸ Receive
+      </button>
+    </div>
+
+    <!-- ─── TAB CONTENT ─── -->
+    <div class="tab-content">
+
+      <!-- ── SEND PANEL ── -->
+      <div class="tab-panel active" id="panel-send">
+        <div class="section-card">
+          <div class="section-label">
+            <div class="accent-bar purple"></div>
+            <span>Drop Into Void</span>
+          </div>
+
+          <textarea
+            id="message-input"
+            class="void-textarea"
+            placeholder="Type your message into the void..."
+            maxlength="500"
+          ></textarea>
+          <div class="char-counter">
+            <span id="char-count">0</span> / 500
+          </div>
+
+          <button id="drop-btn" class="void-btn void-btn--send" disabled>
+            <span id="drop-btn-text">◆ DROP INTO VOID</span>
+            <span id="drop-btn-loading" class="hidden">
+              <span class="btn-spinner">⟳</span> DROPPING...
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── RECEIVE PANEL ── -->
+      <div class="tab-panel" id="panel-receive">
+        <div class="section-card">
+          <div class="section-label">
+            <div class="accent-bar red"></div>
+            <span>Pop From Void</span>
+          </div>
+
+          <button id="pop-btn" class="void-btn void-btn--receive" disabled>
+            <span id="pop-btn-text">◇ POP FROM VOID</span>
+            <span id="pop-btn-loading" class="hidden">
+              <span class="btn-spinner">⟳</span> REACHING...
+            </span>
+          </button>
+
+          <!-- Popped Message -->
+          <div id="popped-message" class="popped-display hidden">
+            <div class="top-glow"></div>
+            <div class="popped-label">Intercepted Transmission</div>
+            <p id="popped-content" class="popped-text"></p>
+            <div class="popped-meta">
+              <span id="popped-time">—</span>
+              <span id="popped-id">—</span>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="void-empty" class="void-empty-state hidden">
+            The void echoes back... nothing.
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="history-section">
+          <div class="section-card">
+            <div class="history-header">
+              <div class="section-label" style="margin-bottom:0">
+                <div class="accent-bar purple"></div>
+                <span>Transmission Log</span>
+              </div>
+              <span class="history-count" id="history-count">0 / 5</span>
+            </div>
+
+            <div class="history-list" id="history-list">
+              <div id="history-empty" class="void-empty-state" style="margin-top:0; border:none; padding: 10px;">
+                No transmissions intercepted yet
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="app-footer">
+      <span>THE MESSAGE VOID v1.0</span>
+      <div class="footer-link" id="connection-status">
+        <span class="footer-dot" id="footer-dot"></span>
+        <span id="footer-label">NO SIGNAL</span>
+      </div>
+    </footer>
+
+    <!-- ─── TOASTS ─── -->
+    <div class="toast-container" id="toast-container"></div>
+  </div>
+
+  <!-- Popup Script -->
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

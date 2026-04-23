@@ -1,0 +1,22 @@
+# ── The Message Void — Backend Dependencies ────────────────────────────────
+# Core
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+
+# Async Database
+sqlalchemy[asyncio]>=2.0.36
+aiosqlite>=0.20.0
+
+# Migrations
+alembic>=1.14.0
+
+# Security & Rate Limiting
+slowapi>=0.1.9
+nh3>=0.2.18
+
+# Logging (stdlib used, no external dep needed)
+
+# Dev utilities
+python-dotenv>=1.0.1

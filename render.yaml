@@ -1,0 +1,23 @@
+# ── The Message Void — Render Blueprint ─────────────────────────────────────
+# Deploy: https://render.com/deploy
+# Docs:   https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: the-message-void
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./void.db
+      - key: MESSAGE_TTL_SECONDS
+        value: "300"
+      - key: RATE_LIMIT
+        value: 30/minute
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ALLOW_ALL
+        value: "true"
+    healthCheckPath: /health
